@@ -334,6 +334,7 @@ function initSectionReveals() {
   // Keep Swiper's moving wrappers outside the animations.
   [
     '.hero-content-wrap > *',
+    '.new-year-section .section-heading, .new-year-photos',
     '.about-copy > *',
     '.about-gallery',
     '.delivery-layout > *',
@@ -419,8 +420,12 @@ document.addEventListener('click', event => {
     const img = document.getElementById('dialogPhoto');
     img.src = photo.dataset.photo;
     img.alt = photo.querySelector('img').alt;
-    document.getElementById('photoCaption').textContent = photo.dataset.caption;
-    document.getElementById('photoDialog').showModal();
+    const caption = document.getElementById('photoCaption');
+    caption.textContent = photo.dataset.caption || '';
+    caption.hidden = !photo.dataset.caption;
+    const dialog = document.getElementById('photoDialog');
+    dialog.setAttribute('aria-label', img.alt);
+    dialog.showModal();
   }
   const menuImage = event.target.closest('[data-menu-image]');
   if (menuImage) openMenuGallery(Number(menuImage.dataset.menuImage));
