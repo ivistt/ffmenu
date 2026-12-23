@@ -34,7 +34,7 @@ function makeDish(dish, category, link) {
   heading.append(title, deliveryElement('strong', '', price)); card.append(heading);
   if (dish.weight) card.append(deliveryElement('p', 'delivery-weight', dish.weight));
   if (!link && (dish.composition || dish.description)) card.append(deliveryElement('p', 'delivery-dish-description', dish.composition || dish.description));
-  if (!link) card.append(createCartAddButton(dish));
+  card.append(createCartAddButton(dish));
   return card;
 }
 

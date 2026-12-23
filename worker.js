@@ -42,11 +42,24 @@ async function authorizedDeliveryAdmin(request, env) {
 
 async function deliverySettings(request, env, corsHeaders) {
   const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json;charset=UTF-8', 'Cache-Control': 'no-store' } });
-  const headers = { apikey: env.SUPABASE_KEY, Authorization: `Bearer ${env.SUPABASE_KEY}`, 'Content-Type': 'application/json' };
+  const key = env.DELIVERY_SUPABASE_KEY || env.SUPABASE_KEY;
+  const headers = { apikey: key, 'Content-Type': 'application/json' };
+  if (key && !key.startsWith('sb_')) headers.Authorization = `Bearer ${key}`;
+  async function settingsError(response, message) {
+    const error = await response.json().catch(() => ({}));
+    const diagnostic = {
+      version: 'delivery-v3',
+      upstream_status: response.status,
+      code: typeof error.code === 'string' && /^[A-Za-z0-9_]{1,60}$/.test(error.code) ? error.code : null,
+      key_source: env.DELIVERY_SUPABASE_KEY ? 'DELIVERY_SUPABASE_KEY' : 'SUPABASE_KEY',
+    };
+    console.error('Delivery settings database request failed', diagnostic);
+    return reply({ error: message, ...diagnostic }, 503);
+  }
   const endpoint = `${env.SUPABASE_URL}/rest/v1/delivery_page_settings`;
   if (request.method === 'GET') {
     const response = await fetch(`${endpoint}?id=eq.1&select=settings`, { headers });
-    if (!response.ok) return reply({ error: 'Settings unavailable' }, 503);
+    if (!response.ok) return settingsError(response, 'Settings unavailable');
     const rows = await response.json();
     return reply(rows[0]?.settings || {});
   }
@@ -59,7 +72,7 @@ async function deliverySettings(request, env, corsHeaders) {
   if (!validDeliverySettings(value)) return reply({ error: 'Invalid settings' }, 400);
   const settings = Object.fromEntries(['title', 'description', 'phone', 'heroImage', 'about', 'recommendations', 'covers'].map(key => [key, value[key]]));
   const response = await fetch(`${endpoint}?on_conflict=id`, { method: 'POST', headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: 1, settings }) });
-  if (!response.ok) return reply({ error: 'Unable to save settings' }, 503);
+  if (!response.ok) return settingsError(response, 'Unable to save settings');
   return reply({ ok: true });
 }
 

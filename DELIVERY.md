@@ -7,7 +7,7 @@
 ## First-time setup
 
 1. Run `delivery-settings.sql` in Supabase SQL Editor. The new table is accessible only by the server-side service role.
-2. Deploy the updated `worker.js` to the existing Cloudflare Worker `ffmenuregular`. Its existing `SUPABASE_URL` and `SUPABASE_KEY` must reference the same Supabase project. `SUPABASE_KEY` must have service-role access (never put this key in a browser or repository).
+2. Deploy the updated `worker.js` to the existing Cloudflare Worker `ffmenuregular`. Keep its existing `SUPABASE_URL` and `SUPABASE_KEY` unchanged. Add a `DELIVERY_SUPABASE_KEY` Worker secret containing a Supabase `sb_secret_...` key (or legacy `service_role` JWT) from the same project. If omitted, settings use `SUPABASE_KEY`, which must then have service-role access. Never put either key in a browser or repository. The settings endpoint accepts both key formats; `/menu` is unchanged.
 3. Add a new Cloudflare Worker secret `DELIVERY_ADMIN_TOKEN` with a strong random value (e.g. generate 32 random bytes and encode as hex). Keep the token private. Do not hardcode it in JavaScript or save it in URL parameters.
 4. Publish the new static files. Open `delivery-admin.html`, select the dishes and covers and enter the admin token when saving. The public page reads the saved settings on every load. Before the first save there are no recommendations, by design.
 

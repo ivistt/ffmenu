@@ -39,9 +39,9 @@
 .delivery-header-actions { display: flex; align-items: center; flex-shrink: 0; gap: 10px; }
 .delivery-cart-toggle.btn { display: inline-flex; gap: 8px; align-items: center; color: var(--ink); background: white; border: 1px solid var(--line); padding: 10px 14px; min-height: 46px; }
 #deliveryCartCount { font-size: 12px; font-weight: 800; min-width: 24px; text-align: center; background: var(--orange); color: var(--ink); padding: 3px 5px; border-radius: 4px; }
-.delivery-dish-grid .delivery-dish { display: flex; flex-direction: column; align-items: stretch; }
+.delivery-dish { display: flex; flex-direction: column; align-items: stretch; }
 .delivery-add-cart.btn { width: 100%; margin-top: auto; min-height: 42px; padding: 10px 8px; gap: 6px; }
-.delivery-dish-grid .delivery-dish > :nth-last-child(2) { margin-bottom: 14px; }
+.delivery-dish > :nth-last-child(2) { margin-bottom: 14px; }
 .delivery-cart-dialog { color: var(--ink); }
 .delivery-cart-dialog .delivery-cart-box { width: min(620px, calc(100% - 30px)); max-width: 620px; max-height: min(86dvh, 850px); overflow-y: auto; padding: 24px; background: white; border-radius: 8px; }
 .delivery-cart-top { position: sticky; top: -24px; z-index: 2; background: white; padding-block: 5px 10px; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }

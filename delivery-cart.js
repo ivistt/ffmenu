@@ -52,7 +52,10 @@ function createCartAddButton(dish) {
   const button = deliveryElement('button', 'btn btn-primary delivery-add-cart');
   button.type = 'button'; button.dataset.cartAdd = String(dish.id);
   button.disabled = !canOrderDish(dish);
-  button.onclick = () => setCartQuantity(String(dish.id), (cartQuantities.get(String(dish.id)) || 0) + 1);
+  button.onclick = () => {
+    setCartQuantity(String(dish.id), (cartQuantities.get(String(dish.id)) || 0) + 1);
+    openDeliveryCart();
+  };
   updateAddButton(button);
   return button;
 }
@@ -134,7 +137,13 @@ function buildDeliveryOrder(rows, data) {
   return lines.join('\n');
 }
 
-cartEl('deliveryCartToggle').onclick = () => { if (cartSending) return; renderDeliveryCart(); showCartStep('cart'); if (!cartDialog.open) cartDialog.showModal(); };
+function openDeliveryCart() {
+  if (cartSending) return;
+  renderDeliveryCart();
+  showCartStep('cart');
+  if (!cartDialog.open) cartDialog.showModal();
+}
+cartEl('deliveryCartToggle').onclick = openDeliveryCart;
 cartEl('deliveryCheckoutButton').onclick = () => { if (!cartRows().length || cartSending) return; showCartStep('checkout'); syncDeliveryTiming(); checkoutForm.elements.name.focus(); };
 cartEl('deliveryCheckoutBack').onclick = () => showCartStep('cart');
 cartEl('deliveryTiming').onchange = syncDeliveryTiming;
