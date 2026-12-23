@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доставка — Ресторан ОГОнь</title>
+  <meta name="description" content="Доставка страв ресторану ОГОнь в Одесі та Великому Дальнику.">
+  <link rel="icon" href="./images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./delivery.css">
+  <script src="./delivery-data.js" defer></script>
+  <script src="./delivery-cart.js" defer></script>
+  <script src="./delivery.js" defer></script>
+</head>
+<body class="delivery-page">
+  <header class="delivery-header">
+    <a class="brand" href="./delivery.html"><img class="brand-mark" src="./images/logo.svg" alt=""><span>ОГОнь<small>ДОСТАВКА</small></span></a>
+    <nav aria-label="Навігація"><a href="./delivery.html#menu">Меню</a><a href="./delivery.html#about">Про нас</a><a href="./index.html">Ресторан</a></nav>
+    <div class="delivery-header-actions"><a class="btn btn-circle delivery-header-call" data-delivery-phone href="tel:+380686920008" aria-label="Зателефонувати"><i class="fa-solid fa-phone" aria-hidden="true"></i></a><button type="button" class="btn delivery-cart-toggle" id="deliveryCartToggle" aria-label="Кошик, 0 позицій"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><span class="delivery-cart-label">Кошик</span><span id="deliveryCartCount">0</span></button></div>
+  </header>
+  <main id="main">
+    <div id="deliveryLanding">
+      <section class="delivery-hero" aria-labelledby="deliveryHeroTitle">
+        <img id="deliveryHeroImage" class="hero-image" src="./images/hero-restaurant.jpg" alt="" fetchpriority="high">
+        <div class="hero-shade"></div>
+        <div class="container delivery-hero-copy">
+          <h1 id="deliveryHeroTitle">Доставка «ОГОнь»</h1>
+          <p id="deliveryHeroDescription">Улюблені страви ресторану у вас вдома. Обирайте зі свіжого меню та замовляйте доставку.</p>
+          <a class="btn btn-primary" data-delivery-phone href="tel:+380686920008"><i class="fa-solid fa-phone" aria-hidden="true"></i> Зателефонувати</a>
+        </div>
+        <a class="delivery-hero-next" href="#menu" aria-label="Перейти до меню"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </section>
+      <section class="container delivery-section-block" id="recommendations" aria-labelledby="deliveryRecommendationsTitle" hidden>
+        <h2 id="deliveryRecommendationsTitle">Рекомендуємо</h2>
+        <div class="delivery-recommendations" id="deliveryRecommendations"></div>
+      </section>
+      <section class="container delivery-section-block" id="menu" aria-labelledby="deliveryMenuTitle">
+        <h2 id="deliveryMenuTitle">Меню</h2>
+        <p id="deliveryMenuStatus" role="status">Завантажуємо меню…</p>
+        <div class="delivery-category-grid" id="deliveryCategories"></div>
+      </section>
+    </div>
+    <section class="container delivery-section-block category-view" id="categoryView" hidden>
+      <a class="text-link" href="./delivery.html#menu"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Усі категорії</a>
+      <h1 id="categoryTitle">Меню</h1>
+      <p id="categoryStatus" role="status">Завантажуємо страви…</p>
+      <div class="delivery-dish-grid" id="categoryDishes"></div>
+      <a class="btn btn-primary category-call" data-delivery-phone href="tel:+380686920008"><i class="fa-solid fa-phone" aria-hidden="true"></i> Замовити телефоном</a>
+    </section>
+    <section class="delivery-section" id="about" aria-labelledby="deliveryAboutTitle">
+      <div class="delivery-layout container">
+        <div class="delivery-copy"><h2 id="deliveryAboutTitle">ОГОнь у вас вдома</h2>
+          <p class="intro">Сімейна вечеря чи великий стіл для близьких.</p>
+          <p class="body-copy" id="deliveryAboutText">Різноманітне меню європейської кухні з одеським смаком: страви з морепродуктів, м’ясо з тандира, піца, суші та бургери. Деталі доставки узгодимо телефоном.</p>
+          <div class="delivery-actions"><a class="btn btn-primary" data-delivery-phone href="tel:+380686920008"><i class="fa-solid fa-phone" aria-hidden="true"></i> Зателефонувати</a><a class="btn btn-outline" href="./index.html">Про ресторан</a></div>
+        </div>
+        <img class="delivery-about-image" src="./images/hero-restaurant.jpg" alt="Зал ресторану ОГОнь" loading="lazy" width="1280" height="640">
+      </div>
+    </section>
+  </main>
+  <footer class="home-footer" id="contacts">
+    <div class="container footer-top">
+      <a class="brand" href="./delivery.html"><img class="brand-mark" src="./images/logo.svg" alt=""><span>ОГОнь<small>РЕСТОРАН · ОДЕСА</small></span></a>
+      <nav aria-label="Навігація у футері"><a href="./index.html">Ресторан</a><a href="./delivery.html#menu">Меню</a><a href="#about">Доставка</a></nav>
+      <div class="footer-contacts">
+        <div><p>Одеса</p><a class="footer-phone" href="tel:+380976920001">+380 97 692 00 01</a></div>
+        <div><p>Доставка Одеса</p><a class="footer-phone" data-delivery-phone data-delivery-number href="tel:+380686920008">+380 68 692 00 08</a></div>
+        <div><p>Доставка / Ресторан / Кафе с. Великий Дальник</p><a class="footer-phone" href="tel:+380686920002">+380 68 692 00 02</a></div>
+      </div>
+    </div><div class="container footer-bottom"><span>© ОГОнь</span><span>До зустрічі за нашим столом.</span><a href="#main">Нагору <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></div>
+  </footer>
+  <dialog class="modal delivery-cart-dialog" id="deliveryCartDialog" aria-labelledby="deliveryCartTitle">
+    <div class="modal-box delivery-cart-box">
+      <div class="delivery-cart-top"><h2 id="deliveryCartTitle">Кошик</h2><form method="dialog"><button class="btn btn-square btn-outline" id="deliveryCartClose" aria-label="Закрити"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></form></div>
+      <section id="deliveryCartItemsView">
+        <p id="deliveryCartEmpty" role="status">Кошик порожній</p>
+        <div id="deliveryCartItems"></div>
+        <div class="delivery-cart-total"><span>Разом за страви</span><strong id="deliveryCartTotal">0 ₴</strong></div>
+        <button type="button" class="btn btn-primary delivery-cart-wide" id="deliveryCheckoutButton" disabled>Оформити замовлення</button>
+        <a class="text-link delivery-cart-back" href="./delivery.html#menu">Продовжити вибір</a>
+      </section>
+      <form id="deliveryCheckoutForm" hidden>
+        <button type="button" id="deliveryCheckoutBack" class="text-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> До кошика</button>
+        <div class="delivery-checkout-fields">
+          <label>Ім’я<input class="input" name="name" autocomplete="given-name" maxlength="100" required></label>
+          <label>Телефон<input class="input" name="phone" type="tel" autocomplete="tel" placeholder="+380" maxlength="30" required></label>
+          <label class="checkout-full">Місто<select class="select" name="city" autocomplete="address-level2" required><option value="">Оберіть місто</option><option>Одеса</option><option>В. Дальник</option></select></label>
+          <label class="checkout-full">Вулиця<input class="input" name="street" autocomplete="address-line1" maxlength="150" required></label>
+          <label>Будинок<input class="input" name="house" maxlength="30" required></label>
+          <label>Під’їзд <span>(необов’язково)</span><input class="input" name="entrance" maxlength="30"></label>
+          <label>Квартира <span>(необов’язково)</span><input class="input" name="apartment" autocomplete="address-line2" maxlength="30"></label>
+          <label>Кількість персон<input class="input" type="number" name="people" min="1" max="100" value="1" required></label>
+          <label class="checkout-full">Час доставки<select class="select" name="timing" id="deliveryTiming"><option value="asap">Якнайшвидше</option><option value="scheduled">На певний час</option></select></label>
+          <label class="checkout-full" id="deliveryDateField" hidden>Дата й час (за Києвом)<input class="input" type="datetime-local" name="scheduledAt" id="deliveryScheduledAt" disabled></label>
+          <label class="checkout-full">Коментар <span>(необов’язково)</span><textarea class="textarea" name="comment" rows="3" maxlength="500"></textarea></label>
+        </div>
+        <div class="delivery-cart-total"><span>Разом за страви</span><strong id="deliveryCheckoutTotal">0 ₴</strong></div>
+        <p class="delivery-checkout-note">Вартість і час доставки уточнимо телефоном.</p>
+        <button type="submit" class="btn btn-primary delivery-cart-wide" id="deliveryCheckoutSubmit">Замовити</button>
+        <p class="delivery-checkout-status" id="deliveryCheckoutStatus" role="status"></p>
+      </form>
+      <div id="deliveryOrderSuccess" hidden><p>Замовлення прийнято! Ми зателефонуємо вам для підтвердження.</p><button type="button" class="btn btn-primary delivery-cart-wide" id="deliveryOrderDone">Готово</button></div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button id="deliveryCartBackdrop">Закрити</button></form>
+  </dialog>
+</body>
+</html>

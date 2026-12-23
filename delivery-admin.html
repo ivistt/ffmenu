@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доставка — Адміністрування</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="./images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./delivery-admin.css">
+  <script src="./delivery-data.js" defer></script>
+  <script src="./delivery-admin.js" defer></script>
+</head>
+<body class="delivery-admin">
+  <header class="admin-toolbar"><a class="brand" href="./delivery.html"><img class="brand-mark" src="./images/logo.svg" alt=""><span>ОГОнь<small>АДМІНІСТРУВАННЯ</small></span></a><a class="btn btn-outline" href="./delivery.html" target="_blank" rel="noopener">Переглянути доставку</a></header>
+  <main class="container admin-main">
+    <h1>Сторінка доставки</h1>
+    <p id="adminStatus" role="status">Завантажуємо налаштування…</p>
+    <button id="adminRetry" class="btn btn-outline" type="button" hidden>Спробувати ще раз</button>
+    <form id="deliverySettingsForm" hidden>
+      <section class="admin-section">
+        <h2>Головний екран</h2>
+        <div class="admin-fields">
+          <label>Заголовок<input id="adminTitle" class="input" maxlength="150" required></label>
+          <label>Телефон<input id="adminPhone" class="input" type="tel" maxlength="35" required></label>
+          <label class="admin-wide">Опис<textarea id="adminDescription" class="textarea" maxlength="1000" required></textarea></label>
+          <label class="admin-wide">URL фотографії<input id="adminHeroImage" class="input" maxlength="1000" required></label>
+          <img id="adminHeroPreview" class="admin-hero-preview" alt="Фото головного екрана">
+          <label class="admin-wide">Про доставку<textarea id="adminAbout" class="textarea" maxlength="2000" required></textarea></label>
+        </div>
+      </section>
+      <section class="admin-section">
+        <h2>Рекомендуємо <span id="adminSelectedCount"></span></h2>
+        <div class="admin-filter"><input class="input" id="adminSearch" type="search" placeholder="Пошук страви" aria-label="Пошук страви"><select class="select" id="adminCategory" aria-label="Категорія"><option value="">Усі категорії</option></select><label class="admin-check"><input type="checkbox" class="checkbox" id="adminSelectedOnly"> Обрані</label></div>
+        <div class="admin-dish-list" id="adminDishes"></div>
+      </section>
+      <section class="admin-section"><h2>Обкладинки категорій</h2><div class="admin-cover-list" id="adminCovers"></div></section>
+      <div class="admin-save"><label>Ключ адміністратора<input class="input" type="password" id="adminToken" autocomplete="off" required></label><button class="btn btn-primary" id="adminSave" type="submit">Зберегти зміни</button><p id="adminSaveStatus" role="status"></p></div>
+    </form>
+  </main>
+</body>
+</html>

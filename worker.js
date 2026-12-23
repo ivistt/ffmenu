@@ -17,13 +17,59 @@ function getCategorySection(category) {
   return String(category.id || '').toLowerCase().startsWith('bar-') ? 'bar' : 'food';
 }
 
+function validDeliverySettings(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const limits = { title: 150, description: 1000, phone: 35, heroImage: 1000, about: 2000 };
+  if (!Object.entries(limits).every(([key, limit]) => typeof value[key] === 'string' && value[key].trim() && value[key].length <= limit)) return false;
+  if (!/^\+?[\d ()-]{10,35}$/.test(value.phone) || !/^\+?\d{10,15}$/.test(value.phone.replace(/[ ()-]/g, ''))) return false;
+  if (!/^(https:\/\/[^\s]+|\.\/images\/[^\r\n]+|\/ffmenu\/images\/[^\r\n]+|\/images\/[^\r\n]+)$/.test(value.heroImage)) return false;
+  const id = item => typeof item === 'string' && item.length > 0 && item.length <= 200;
+  return Array.isArray(value.recommendations) && value.recommendations.length <= 500 && value.recommendations.every(id) &&
+    value.covers && typeof value.covers === 'object' && !Array.isArray(value.covers) && Object.keys(value.covers).length <= 100 &&
+    Object.entries(value.covers).every(([key, item]) => id(key) && id(item));
+}
+
+async function authorizedDeliveryAdmin(request, env) {
+  if (!env.DELIVERY_ADMIN_TOKEN) return false;
+  const auth = request.headers.get('Authorization') || '';
+  if (!auth.startsWith('Bearer ')) return false;
+  const encode = new TextEncoder();
+  const [a, b] = await Promise.all([auth.slice(7), env.DELIVERY_ADMIN_TOKEN].map(async value => new Uint8Array(await crypto.subtle.digest('SHA-256', encode.encode(value)))));
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function deliverySettings(request, env, corsHeaders) {
+  const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json;charset=UTF-8', 'Cache-Control': 'no-store' } });
+  const headers = { apikey: env.SUPABASE_KEY, Authorization: `Bearer ${env.SUPABASE_KEY}`, 'Content-Type': 'application/json' };
+  const endpoint = `${env.SUPABASE_URL}/rest/v1/delivery_page_settings`;
+  if (request.method === 'GET') {
+    const response = await fetch(`${endpoint}?id=eq.1&select=settings`, { headers });
+    if (!response.ok) return reply({ error: 'Settings unavailable' }, 503);
+    const rows = await response.json();
+    return reply(rows[0]?.settings || {});
+  }
+  if (request.method !== 'PUT') return reply({ error: 'Method not allowed' }, 405);
+  if (!await authorizedDeliveryAdmin(request, env)) return reply({ error: 'Unauthorized' }, 401);
+  const body = await request.text();
+  if (body.length > 100000) return reply({ error: 'Request too large' }, 413);
+  let value;
+  try { value = JSON.parse(body); } catch { return reply({ error: 'Invalid JSON' }, 400); }
+  if (!validDeliverySettings(value)) return reply({ error: 'Invalid settings' }, 400);
+  const settings = Object.fromEntries(['title', 'description', 'phone', 'heroImage', 'about', 'recommendations', 'covers'].map(key => [key, value[key]]));
+  const response = await fetch(`${endpoint}?on_conflict=id`, { method: 'POST', headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ id: 1, settings }) });
+  if (!response.ok) return reply({ error: 'Unable to save settings' }, 503);
+  return reply({ ok: true });
+}
+
 export default {
   async fetch(request, env, ctx) {
     // Налаштування CORS, щоб фронтенд міг спокійно робити запит
     const corsHeaders = {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Methods': 'GET, PUT, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     };
 
     if (request.method === 'OPTIONS') {
@@ -32,6 +78,8 @@ export default {
 
     try {
       const url = new URL(request.url);
+
+      if (url.pathname === '/delivery-settings') return await deliverySettings(request, env, corsHeaders);
       
       // Будемо обробляти шлях /menu
       if (url.pathname !== '/menu') {
